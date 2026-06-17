@@ -23,7 +23,7 @@ chrome.storage.sync.get('enableTotalBox', function (data) {
         }
 
         .totallingtable caption {
-            background-color: #4a69bd; /* A pleasant blue */
+            background-color: #D83232; /* Red background for the caption */
             color: #ffffff;
             font-size: 18px;
             padding: 5px 15px;
@@ -45,10 +45,6 @@ chrome.storage.sync.get('enableTotalBox', function (data) {
 
         .totallingtable .uir-field-wrapper-cell {
             background-color: #ffffff; /* Avoiding unnecessary background fills */
-        }
-
-        .totallingtable caption {
-            background-color: #D83232; /* Red background for the caption */
         }
 
         .totallingtable .uir-totallingtable-seperator div {

@@ -1,53 +1,35 @@
+// Each toggle id maps 1:1 to a chrome.storage key read by the content scripts.
+// Features default ON; defaults are written to storage on first run so the
+// content scripts (which read `if (data.enableX)`) see them on the next page load.
+const TOGGLES = [
+    'enableFeatures',
+    'enableTableSort',
+    'enablePoppinFont',
+    'enableTotalBox',
+    'enableAlert',
+    'enableOldLogo',
+    'enableCustomStatus'
+];
+
 document.addEventListener('DOMContentLoaded', function () {
-    const enableFeaturesCheckbox = document.getElementById('enableFeatures');
-    const enableTableSortCheckbox = document.getElementById('enableTableSort');
-    const enablePoppinFontCheckbox = document.getElementById('enablePoppinFont');
-    const enableTotalBoxCheckbox = document.getElementById('enableTotalBox');
-    const enableAlertCheckbox = document.getElementById('enableAlert');
-    const enableOldLogoCheckbox = document.getElementById('enableOldLogo');
+    chrome.storage.sync.get(TOGGLES, function (data) {
+        const missingDefaults = {};
 
-    // Set default values for each setting
-    const defaultSettings = {
-        enableFeatures: true,
-        enableTableSort: true,
-        enablePoppinFont: true,
-        enableTotalBox: true,
-        enableAlert: true,
-        enableOldLogo: true
-    };
+        TOGGLES.forEach(function (id) {
+            const el = document.getElementById(id);
+            if (!el) return;
 
-    // Load saved settings or apply default values
-    chrome.storage.sync.get(['enableFeatures', 'enableTableSort', 'enablePoppinFont', 'enableTotalBox', 'enableAlert', 'enableOldLogo'], function (data) {
-        enableFeaturesCheckbox.checked = data.enableFeatures !== undefined ? data.enableFeatures : defaultSettings.enableFeatures;
-        enableTableSortCheckbox.checked = data.enableTableSort !== undefined ? data.enableTableSort : defaultSettings.enableTableSort;
-        enablePoppinFontCheckbox.checked = data.enablePoppinFont !== undefined ? data.enablePoppinFont : defaultSettings.enablePoppinFont;
-        enableTotalBoxCheckbox.checked = data.enableTotalBox !== undefined ? data.enableTotalBox : defaultSettings.enableTotalBox;
-        enableAlertCheckbox.checked = data.enableAlert !== undefined ? data.enableAlert : defaultSettings.enableAlert;
-        enableOldLogoCheckbox.checked = data.enableOldLogo !== undefined ? data.enableOldLogo : defaultSettings.enableOldLogo;
-        
-        // If settings do not exist in storage, initialize them
-        if (data.enableFeatures === undefined) {
-            chrome.storage.sync.set(defaultSettings);
+            el.checked = data[id] !== undefined ? data[id] : true;
+            if (data[id] === undefined) missingDefaults[id] = true;
+
+            el.addEventListener('change', function () {
+                chrome.storage.sync.set({ [id]: el.checked });
+            });
+        });
+
+        // Persist defaults for any setting not yet in storage.
+        if (Object.keys(missingDefaults).length) {
+            chrome.storage.sync.set(missingDefaults);
         }
-    });
-
-    // Save each setting
-    enableFeaturesCheckbox.addEventListener('change', function () {
-        chrome.storage.sync.set({ enableFeatures: enableFeaturesCheckbox.checked });
-    });
-    enableTableSortCheckbox.addEventListener('change', function () {
-        chrome.storage.sync.set({ enableTableSort: enableTableSortCheckbox.checked });
-    });
-    enablePoppinFontCheckbox.addEventListener('change', function () {
-        chrome.storage.sync.set({ enablePoppinFont: enablePoppinFontCheckbox.checked });
-    });
-    enableTotalBoxCheckbox.addEventListener('change', function () {
-        chrome.storage.sync.set({ enableTotalBox: enableTotalBoxCheckbox.checked });
-    });
-    enableAlertCheckbox.addEventListener('change', function () {
-        chrome.storage.sync.set({ enableAlert: enableAlertCheckbox.checked });
-    });
-    enableOldLogoCheckbox.addEventListener('change', function () {
-        chrome.storage.sync.set({ enableOldLogo: enableOldLogoCheckbox.checked });
     });
 });

@@ -1,6 +1,6 @@
 chrome.storage.sync.get('enableTableSort', function (data) {
     if (data.enableTableSort) {
-(function() {
+(function($) {
     function main() {
         if (window.location.href.indexOf('e=T') === -1 && window.location.href.indexOf('ispop=T') === -1) {
             function sortTable($table, columnIndex, ascending) {
