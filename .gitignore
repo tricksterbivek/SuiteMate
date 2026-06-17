@@ -1,0 +1,12 @@
+# OS / editor junk
+.DS_Store
+
+# Chrome Web Store packaging metadata (auto-generated)
+_metadata/
+
+# Unrelated planning notes (not part of SuiteMate)
+tasks/
+
+# Node / misc (future-proofing)
+node_modules/
+*.log

@@ -1,0 +1,42 @@
+{
+"update_url": "https://clients2.google.com/service/update2/crx",
+
+  "manifest_version": 3,
+  "name": "SuiteMate",
+  "version": "1.1",
+  "description": "crafted with love by Trickster",
+  "icons": {
+    "16": "images/16x16.png",
+    "48": "images/48x48.png",
+    "128": "images/128x128.png"
+},
+"action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+        "16": "images/16x16.png",
+        "48": "images/48x48.png",
+        "128": "images/128x128.png"
+    }
+},
+  "permissions": ["storage"],
+  "host_permissions": ["*://*.netsuite.com/*"],
+  "content_scripts": [
+    {
+      "matches": ["*://*.netsuite.com/*"],
+      "js": [
+        "jquery.min.js", 
+        "content.js", 
+        "customLogo.js", 
+        "tableSort.js", 
+        "poppinsFont.js", 
+        "totalBox.js", 
+        "alert.js",
+        "customStatus.js"
+      ],
+      "run_at": "document_start"  
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  }
+}
