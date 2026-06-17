@@ -57,7 +57,7 @@ function initTheme() {
         const controls = document.getElementById('themeControls');
 
         enableEl.checked = !!theme.enabled;
-        accentEl.value = theme.accent || SUITEMATE_THEME_DEFAULTS.accent;
+        accentEl.value = theme.accent || '#607799';
         fontEl.value = theme.font || 'Poppins';
         controls.style.display = theme.enabled ? '' : 'none';
         applyAccentToPopup(theme.accent);
@@ -94,7 +94,7 @@ function initTheme() {
                 roleField.style.display = '';
                 roleLabel.textContent = 'Override: account ' + ctx.account + ' (' + ctx.env + ')';
                 roleHint.textContent = 'Optional — overrides the accent above for just this account.';
-                roleColor.value = theme.roles[ctx.key] || theme.accent || SUITEMATE_THEME_DEFAULTS.accent;
+                roleColor.value = theme.roles[ctx.key] || theme.accent || '#607799';
                 roleColor.addEventListener('input', function () {
                     theme.roles[ctx.key] = roleColor.value;
                     save();

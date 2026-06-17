@@ -1,0 +1,70 @@
+/* SuiteMate design tokens — re-authored from SuiteAdvanced's design VALUES (colors/sizes are
+   facts), not copied rule bodies. Scoped to html.suitemate-themed so they apply only when
+   theming is on. The --sm-custom-theme-* values are set at runtime (harvested account color
+   or the user's pick); everything else references the resolved --sm-theme-* tokens. */
+html.suitemate-themed {
+    color-scheme: light dark;
+
+    /* typography */
+    --sm-font: "Oracle Sans", "SM Open Sans", "Open Sans", Helvetica, Arial, sans-serif;
+    --sm-mono: Consolas, "Courier New", monospace;
+
+    /* neutral text (light / dark pairs) */
+    --sm-light-text-0: #000;    --sm-dark-text-0: #fff;
+    --sm-light-text-1: #262626; --sm-dark-text-1: #e8eaed;
+    --sm-light-text-2: #555;    --sm-dark-text-2: #aab0b7;
+    --sm-light-text-3: #6f6f6f; --sm-dark-text-3: #8e96a0;
+    --sm-text-0: light-dark(var(--sm-light-text-0), var(--sm-dark-text-0));
+    --sm-text-1: light-dark(var(--sm-light-text-1), var(--sm-dark-text-1));
+    --sm-text-2: light-dark(var(--sm-light-text-2), var(--sm-dark-text-2));
+    --sm-text-3: light-dark(var(--sm-light-text-3), var(--sm-dark-text-3));
+
+    /* dark-mode neutral surfaces */
+    --sm-dark-0: #141416; --sm-dark-1: #202124; --sm-dark-2: #2e2f32; --sm-dark-3: #3e3f42;
+
+    /* links */
+    --sm-link: light-dark(#255599, #7aa3d6);
+
+    /* accent / brand chain — custom values injected on <html> at runtime, slate-blue default */
+    --sm-theme-default-main: light-dark(#607799, #4c5f7a);
+    --sm-theme-default-main-light: light-dark(#7e91ae, #607799);
+    --sm-theme-default-secondary: light-dark(#dee1e7, #babdc2);
+    --sm-theme-default-secondary-light: light-dark(#e0e6ef, #bcc1c9);
+    --sm-theme-main: var(--sm-custom-theme-main, var(--sm-theme-default-main));
+    --sm-theme-main-light: var(--sm-custom-theme-main-light, var(--sm-theme-default-main-light));
+    --sm-theme-main-dark: color-mix(in srgb, var(--sm-theme-main), #000 10%);
+    --sm-theme-secondary: var(--sm-custom-theme-secondary, var(--sm-theme-default-secondary));
+    --sm-theme-secondary-light: var(--sm-custom-theme-secondary-light, var(--sm-theme-default-secondary-light));
+    --sm-theme-secondary-light-light: color-mix(in srgb, var(--sm-theme-secondary-light), #fff 35%);
+
+    /* fields */
+    --sm-field-bg: light-dark(#fff, #141416);
+    --sm-field-border: light-dark(#ccc, var(--sm-dark-3));
+    --sm-field-hover-border: light-dark(#8c8c8c, #ccc);
+
+    /* tables / rows */
+    --sm-row-even-bg: light-dark(#fff, var(--sm-dark-1));
+    --sm-row-odd-bg: light-dark(#fafafa, var(--sm-dark-2));
+    --sm-row-hover-bg: light-dark(#fffea7, rgb(56, 56, 37));
+    --sm-table-border: light-dark(#ebebeb, var(--sm-dark-3));
+    --sm-table-header-bg: light-dark(#e5e5e5, var(--sm-dark-1));
+
+    /* surfaces */
+    --sm-menu-bg: light-dark(#f7f7f7, var(--sm-dark-3));
+    --sm-scrollbar-bg: light-dark(#e5e5e5, var(--sm-dark-3));
+    --sm-scrollbar-fg: light-dark(#999, var(--sm-dark-text-3));
+
+    /* shape */
+    --sm-radius: 5px;
+    --sm-radius-lg: 8px;
+
+    /* elevation */
+    --sm-shadow-popup: 0 0 20px 2px rgba(0, 0, 0, .2);
+    --sm-shadow-card: 0 2px 8px 1px rgba(0, 0, 0, .2);
+    --sm-focus-ring: 0 0 2px 2px rgba(64, 143, 219, .75);
+
+    /* semantic env colors */
+    --sm-color-sandbox: #ff9d0b;
+    --sm-color-rp: #f00;
+    --sm-color-debugger: #006aff;
+}

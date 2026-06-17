@@ -23,7 +23,7 @@
   "content_scripts": [
     {
       "matches": ["*://*.netsuite.com/*"],
-      "css": ["theme.css"],
+      "css": ["tokens.css", "base.css", "chrome.css", "forms.css", "tabs.css", "dialogs.css"],
       "js": [
         "theme.js",
         "themeSeed.js",
