@@ -14,7 +14,7 @@ chrome.storage.sync.get('enableAlert', function(data) {
                                 if (node.id === 'div__alert') {
                                     styleAlertBox(node);
                                 } else if (node.id === 'dadRecordDropZoneBackground' || node.id === 'dadRecordDropZone') {
-                                    adjustMargins(node);
+                                    node.style.marginTop = '-70px';
                                 }
                             }
                         });
@@ -87,12 +87,6 @@ chrome.storage.sync.get('enableAlert', function(data) {
                 alertBox.style.opacity = '0';
                 alertBox.style.transition = 'opacity 0.3s ease';
                 setTimeout(() => alertBox.style.opacity = '1', 100);
-            }
-
-            function adjustMargins(element) {
-                if (element.id === 'dadRecordDropZoneBackground' || element.id === 'dadRecordDropZone') {
-                    element.style.marginTop = '-70px';
-                }
             }
         })();
     }

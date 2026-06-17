@@ -20,9 +20,10 @@ chrome.storage.sync.get('enableFeatures', function (data) {
             const applyStyles = () => {
                 if (!isExcludedPage() && !isViewMode()) return;
 
-
-                // Inject CSS styles for sticky headers and frozen columns
+                // Inject CSS styles for sticky headers and frozen columns (once)
+                if (!document.getElementById('suitemate-freeze-style')) {
                 $('<style>')
+                .attr('id', 'suitemate-freeze-style')
                 .prop('type', 'text/css')
                 .html(`
                     .uir-machine-table-container {
@@ -108,15 +109,13 @@ chrome.storage.sync.get('enableFeatures', function (data) {
                     }
                 `)
                 .appendTo('head');
+                }
 
             // Set max height for containers that are taller than the window height
             $('.uir-machine-table-container')
                 .filter((index, elem) => $(elem).height() > windowHeight)
                 .css('max-height', '67vh')
                 .css('overflow', 'auto');
-
-            // Set fixed width for the first column in all rows except buttons
-            $('.uir-machine-table-container tr:not(.uir-machine-button-row)').find('td:first-child, th:first-child').css('width', '150px');
         };
 
         // Initialize styles
@@ -133,9 +132,7 @@ chrome.storage.sync.get('enableFeatures', function (data) {
         observer.observe(document.body, {
             childList: true,
             attributes: true,
-            subtree: true,
-            attributeOldValue: true,
-            characterDataOldValue: true
+            subtree: true
         });
     });
     })(jQuery);
