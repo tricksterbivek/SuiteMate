@@ -1,10 +1,12 @@
-// theme.js — SuiteMate theming core: NetSuite context detection, accent resolution, and the
-// CSS apply function. Pure/side-effect-free helpers so the popup can reuse them and the logic
-// is node-testable. The content-script bootstrap (storage + observer) lives in themeApply.js.
+// theme.js — SuiteMate theming core: NetSuite context detection + accent resolution + a tiny
+// apply function that only sets the `suitemate-themed` class and the --suitemate-accent value
+// on <html>. The actual CSS rules live in the declaratively-injected theme.css (applied by the
+// browser before first paint). Pure/synchronous so themeSeed.js can run it at document_start
+// before paint, the popup can reuse the helpers, and the logic stays node-testable.
 
 const SUITEMATE_THEME_DEFAULTS = { enabled: false, accent: "#607799", font: "Poppins", roles: {} };
-// Expose for the separate themeApply.js content-script file (belt-and-suspenders: function
-// declarations are already global; a top-level const needs explicit exposure to be safe).
+// Expose for the separate content-script files (themeSeed.js / themeApply.js): function
+// declarations are already global; a top-level const needs explicit exposure to be safe.
 if (typeof globalThis !== "undefined") globalThis.SUITEMATE_THEME_DEFAULTS = SUITEMATE_THEME_DEFAULTS;
 
 // Detect the NetSuite account + environment (+ best-effort role) from a hostname/document.
@@ -47,87 +49,23 @@ function resolveAccent(theme, ctx) {
     return theme.accent || SUITEMATE_THEME_DEFAULTS.accent;
 }
 
-// The accent stylesheet. Targets the real, high-visibility CLASSIC NetSuite surfaces — above
-// all the global header/nav bar, which is present on every page. Selectors are scoped under
-// `html.suitemate-themed` to win the !important cascade against NetSuite's own rules, and
-// `background-image:none` clears NetSuite's gradient/sprite backgrounds so the accent shows.
-// `--suitemate-accent` is set inline on <html>; light/dark shades are derived here.
-function themeCss() {
-    return [
-        ":root{",
-        "--suitemate-accent-light:color-mix(in srgb,var(--suitemate-accent),#fff 22%);",
-        "--suitemate-accent-dark:color-mix(in srgb,var(--suitemate-accent),#000 12%);}",
-
-        // global header / top navigation bar (site-wide — the biggest, always-present surface)
-        "html.suitemate-themed [data-header-section=navigation],",
-        "html.suitemate-themed [data-visual-style=themed]{",
-        "background-color:var(--suitemate-accent)!important;background-image:none!important;}",
-
-        // nav menu items: base / hover / selected-open
-        "html.suitemate-themed [data-header-section=navigation] [data-widget=MenuBar] [data-widget=MenuGroup]>[data-widget=MenuItem]{",
-        "background-color:var(--suitemate-accent)!important;background-image:none!important;}",
-        "html.suitemate-themed [data-header-section=navigation] [data-widget=MenuBar] [data-widget=MenuGroup]>[data-widget=MenuItem][data-highlighted=true]{",
-        "background-color:var(--suitemate-accent-light)!important;}",
-        "html.suitemate-themed [data-header-section=navigation] [data-widget=MenuBar] [data-widget=MenuGroup]>[data-widget=MenuItem]:is([aria-selected=true],[aria-expanded=true]){",
-        "background-color:var(--suitemate-accent-dark)!important;}",
-
-        // legacy classic selected center-tab
-        "html.suitemate-themed :is(.bgon,.tabur){",
-        "background-color:var(--suitemate-accent)!important;background-image:none!important;}",
-
-        // record/transaction subtab bar (classic only): the whole container + its right-side
-        // ::after extension + the inner table, so the entire bar takes the accent (not just
-        // the tab cells). Unselected tabs match the bar; the selected tab is the lighter shade.
-        "html.suitemate-themed:not(.isRedwood) .uir-tab-list-tabs,",
-        "html.suitemate-themed:not(.isRedwood) .uir-tab-list-tabs::after,",
-        "html.suitemate-themed:not(.isRedwood) .bgtabbar,",
-        "html.suitemate-themed:not(.isRedwood) .formtaboff,",
-        "html.suitemate-themed:not(.isRedwood) .formtabsep,",
-        "html.suitemate-themed:not(.isRedwood) .uir-unroll-tabs-button{",
-        "background-color:var(--suitemate-accent)!important;background-image:none!important;}",
-        "html.suitemate-themed:not(.isRedwood) .formtabon{",
-        "background-color:var(--suitemate-accent-light)!important;background-image:none!important;}",
-
-        // popup / dialog title bars
-        "html.suitemate-themed .uir-popup-header,",
-        "html.suitemate-themed .ui-dialog-titlebar{",
-        "background-color:var(--suitemate-accent)!important;background-image:none!important;}",
-
-        // Redwood header strip (no-op on classic, harmless)
-        "html.suitemate-themed .n-w-header__top-strip{background:var(--suitemate-accent)!important;}"
-    ].join("");
-}
-
-// Apply (or remove) the theme to a document. Idempotent — reuses one <style id=suitemate-theme>
-// node and a `suitemate-themed` class on <html>. Pass doc/loc for testing.
+// Apply (or clear) the theme on a document — just the class + accent var; theme.css does the
+// rest. Synchronous and idempotent, so it's safe to call at document_start before paint.
 function applyTheme(theme, doc, loc) {
     doc = doc || (typeof document !== "undefined" ? document : null);
-    if (!doc) return;
-    const hostname = loc ? loc.hostname : (typeof location !== "undefined" ? location.hostname : "");
-    const root = doc.documentElement;
-    let style = doc.getElementById("suitemate-theme");
+    const root = doc && doc.documentElement;
+    if (!root) return;
 
     if (!theme || !theme.enabled) {
-        if (style) style.remove();
-        if (root) {
-            root.classList.remove("suitemate-themed");
-            root.style.removeProperty("--suitemate-accent");
-        }
+        root.classList.remove("suitemate-themed");
+        root.style.removeProperty("--suitemate-accent");
         return;
     }
 
+    const hostname = loc ? loc.hostname : (typeof location !== "undefined" ? location.hostname : "");
     const accent = resolveAccent(theme, detectContext(hostname, doc));
-    if (!style) {
-        style = doc.createElement("style");
-        style.id = "suitemate-theme";
-    }
-    style.textContent = themeCss();
-    const parent = doc.head || root; // prefer <head>; falls back to <html> until head exists
-    if (style.parentNode !== parent) parent.appendChild(style);
-    if (root) {
-        root.classList.add("suitemate-themed");
-        root.style.setProperty("--suitemate-accent", accent);
-    }
+    root.style.setProperty("--suitemate-accent", accent);
+    root.classList.add("suitemate-themed");
 }
 
 // --- node self-check (does not run inside the extension) ---
@@ -145,8 +83,19 @@ function demo() {
     assert(resolveAccent(theme, detectContext("9999999.app.netsuite.com", null)) === "#111111", "fallback to global accent");
     assert(resolveAccent({ accent: "#222222" }, null) === "#222222", "null ctx -> global accent");
     assert(resolveAccent(null, null) === "#607799", "no theme -> default accent");
-    assert(themeCss().indexOf("[data-header-section=navigation]") !== -1, "css targets the global nav header");
-    assert(themeCss().indexOf("html.suitemate-themed") !== -1, "css is scoped for specificity");
+
+    // applyTheme against a fake document (no browser needed)
+    const classes = {}, props = {};
+    const fakeRoot = {
+        classList: { add: c => classes[c] = true, remove: c => delete classes[c], contains: c => !!classes[c] },
+        style: { setProperty: (k, v) => props[k] = v, removeProperty: k => delete props[k], getPropertyValue: k => props[k] || "" }
+    };
+    const fakeDoc = { documentElement: fakeRoot, querySelector: () => null };
+    applyTheme({ enabled: true, accent: "#abcdef", roles: {} }, fakeDoc, { hostname: "6998262.app.netsuite.com" });
+    assert(classes["suitemate-themed"] === true, "applyTheme adds themed class");
+    assert(props["--suitemate-accent"] === "#abcdef", "applyTheme sets accent var");
+    applyTheme({ enabled: false }, fakeDoc, { hostname: "6998262.app.netsuite.com" });
+    assert(!classes["suitemate-themed"] && !props["--suitemate-accent"], "disabled clears class + var");
 
     console.log("theme.js self-check passed");
 }

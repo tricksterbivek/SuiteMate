@@ -23,9 +23,11 @@
   "content_scripts": [
     {
       "matches": ["*://*.netsuite.com/*"],
+      "css": ["theme.css"],
       "js": [
-        "jquery.min.js",
         "theme.js",
+        "themeSeed.js",
+        "jquery.min.js",
         "themeApply.js",
         "content.js",
         "customLogo.js",
