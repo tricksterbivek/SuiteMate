@@ -42,7 +42,14 @@ function initTheme() {
     chrome.storage.sync.get('theme', function (data) {
         const theme = Object.assign({}, SUITEMATE_THEME_DEFAULTS, data.theme || {});
         theme.roles = Object.assign({}, theme.roles); // own copy — never mutate the shared defaults
-        const save = () => chrome.storage.sync.set({ theme });
+
+        // Debounce writes: <input type=color> fires 'input' on every drag step, and
+        // chrome.storage.sync is rate-limited (MAX_WRITE_OPERATIONS_PER_MINUTE). Collapse a
+        // drag-storm into one write, and flush any pending write if the popup closes.
+        let saveTimer = null;
+        const flush = () => { clearTimeout(saveTimer); saveTimer = null; chrome.storage.sync.set({ theme }); };
+        const save = () => { clearTimeout(saveTimer); saveTimer = setTimeout(flush, 400); };
+        window.addEventListener('pagehide', () => { if (saveTimer) flush(); });
 
         const enableEl = document.getElementById('enableTheme');
         const accentEl = document.getElementById('themeAccent');
@@ -65,6 +72,7 @@ function initTheme() {
             applyAccentToPopup(theme.accent);
             save();
         });
+        accentEl.addEventListener('change', flush);
         fontEl.addEventListener('change', function () {
             theme.font = fontEl.value;
             save();
@@ -91,6 +99,7 @@ function initTheme() {
                     theme.roles[ctx.key] = roleColor.value;
                     save();
                 });
+                roleColor.addEventListener('change', flush);
             } else {
                 roleField.style.display = 'none';
                 roleHint.textContent = 'Open a NetSuite tab to set a per-account color.';
