@@ -24,16 +24,23 @@
     {
       "matches": ["*://*.netsuite.com/*"],
       "js": [
-        "jquery.min.js", 
-        "content.js", 
-        "customLogo.js", 
-        "tableSort.js", 
-        "poppinsFont.js", 
-        "totalBox.js", 
+        "jquery.min.js",
+        "theme.js",
+        "content.js",
+        "customLogo.js",
+        "tableSort.js",
+        "poppinsFont.js",
+        "totalBox.js",
         "alert.js",
         "customStatus.js"
       ],
-      "run_at": "document_start"  
+      "run_at": "document_start"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["fonts/*.woff2"],
+      "matches": ["*://*.netsuite.com/*"]
     }
   ],
   "content_security_policy": {
