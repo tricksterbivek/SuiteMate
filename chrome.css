@@ -1,0 +1,45 @@
+/* SuiteMate global chrome — top header, global navigation bar + menu items, logo, search.
+   Token-driven; scoped under html.suitemate-themed to win NetSuite's !important cascade. */
+
+/* global navigation bar + menu items (site-wide, the biggest surface) */
+html.suitemate-themed [data-header-section=navigation],
+html.suitemate-themed [data-visual-style=themed],
+html.suitemate-themed #div__header__skeleton > .bgoff {
+    background-color: var(--sm-theme-main) !important;
+    background-image: none !important;
+}
+html.suitemate-themed [data-header-section=navigation] [data-widget=MenuBar] [data-widget=MenuGroup] > [data-widget=MenuItem] {
+    background-color: var(--sm-theme-main) !important;
+    background-image: none !important;
+}
+html.suitemate-themed [data-header-section=navigation] [data-widget=MenuBar] [data-widget=MenuGroup] > [data-widget=MenuItem][data-highlighted=true] {
+    background-color: var(--sm-theme-main-light) !important;
+}
+html.suitemate-themed [data-header-section=navigation] [data-widget=MenuBar] [data-widget=MenuGroup] > [data-widget=MenuItem]:is([aria-selected=true], [aria-expanded=true]) {
+    background-color: var(--sm-theme-main-dark) !important;
+}
+
+/* logo: white plate behind the company/Oracle logo */
+html.suitemate-themed [data-header-section=logos] [src^="/core/"] {
+    background-color: #fff;
+    box-shadow: 0 0 0 4px #fff;
+    border-radius: 4px;
+    max-height: 40px;
+}
+
+/* global search box */
+html.suitemate-themed [data-automation-id=GlobalSearchTextBox]:not([data-focused=true]) {
+    border: 1px solid var(--sm-field-border) !important;
+}
+html.suitemate-themed [data-automation-id=GlobalSearchTextBox]:not([data-focused=true]):hover {
+    border-color: var(--sm-field-hover-border) !important;
+}
+html.suitemate-themed [data-automation-id=GlobalSearchListBox] [data-widget=ListItem]:is(:hover, [aria-selected=true]):has(> .n-w-search-item--type-result) {
+    background-color: var(--sm-theme-main) !important;
+}
+
+/* env accent dots (sandbox / release preview / debugger) */
+html.suitemate-themed:not(.isRedwood) [data-icon$="/sandbox.svg"] path,
+html.suitemate-themed:not(.isRedwood) [data-icon$="/sandbox.svg"] #sandbox-num { fill: var(--sm-color-sandbox); }
+html.suitemate-themed:not(.isRedwood) [data-icon$="/preview.svg"] path { fill: var(--sm-color-rp); }
+html.suitemate-themed:not(.isRedwood) [data-icon$="/debugger.svg"] path { fill: var(--sm-color-debugger); }

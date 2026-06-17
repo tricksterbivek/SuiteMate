@@ -1,0 +1,22 @@
+/* SuiteMate subtab bars (classic). Inactive tabs + bar fill = main; selected tab = lighter. */
+
+html.suitemate-themed:not(.isRedwood) .uir-tab-list-tabs,
+html.suitemate-themed:not(.isRedwood) .uir-tab-list-tabs::after,
+html.suitemate-themed:not(.isRedwood) .bgtabbar,
+html.suitemate-themed:not(.isRedwood) .formtaboff,
+html.suitemate-themed:not(.isRedwood) .formtabsep,
+html.suitemate-themed:not(.isRedwood) .uir-unroll-tabs-button {
+    background-color: var(--sm-theme-main) !important;
+    background-image: none !important;
+}
+html.suitemate-themed:not(.isRedwood) .formtabon {
+    background-color: var(--sm-theme-main-light) !important;
+    background-image: none !important;
+}
+html.suitemate-themed :is(.bgon, .tabur) {
+    background-color: var(--sm-theme-main) !important;
+    background-image: none !important;
+}
+html.suitemate-themed .bgtabbar .formtabtext {
+    padding: 5px 13px 4px 13px !important;
+}

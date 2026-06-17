@@ -1,0 +1,30 @@
+/* SuiteMate base layer — bundled Open Sans + the font stack applied to NetSuite's text-bearing
+   elements (via inheritance, like SuiteAdvanced — not a blanket `*`), plus scrollbar colors.
+   The font file is loaded from the extension (web_accessible_resources); url() in a
+   content-script stylesheet resolves relative to the extension root. */
+@font-face {
+    font-family: "SM Open Sans";
+    font-style: normal;
+    font-weight: 400 700;
+    font-display: swap;
+    src: url("fonts/opensans.woff2") format("woff2");
+}
+
+html.suitemate-themed body,
+html.suitemate-themed td,
+html.suitemate-themed th,
+html.suitemate-themed input,
+html.suitemate-themed select,
+html.suitemate-themed textarea,
+html.suitemate-themed button,
+html.suitemate-themed label,
+html.suitemate-themed a,
+html.suitemate-themed .smalltextb,
+html.suitemate-themed .uir-label,
+html.suitemate-themed .uir-field {
+    font-family: var(--sm-font) !important;
+}
+
+html.suitemate-themed {
+    scrollbar-color: var(--sm-scrollbar-fg) var(--sm-scrollbar-bg);
+}

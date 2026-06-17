@@ -1,0 +1,32 @@
+/* SuiteMate dialogs/popups — title bars take the accent; rounded with a soft shadow. */
+
+html.suitemate-themed .uir-popup-header,
+html.suitemate-themed .ui-dialog-titlebar,
+html.suitemate-themed .cke_dialog_title,
+html.suitemate-themed td.uir-popup-select-title-bar,
+html.suitemate-themed table.totallingtable caption {
+    background-color: var(--sm-theme-main) !important;
+    background-image: none !important;
+    color: #fff !important;
+}
+html.suitemate-themed .uir-popup {
+    box-shadow: var(--sm-shadow-popup);
+    overflow: hidden;
+}
+html.suitemate-themed:not(.disable_radii) .uir-popup {
+    border-radius: var(--sm-radius-lg);
+}
+
+/* tooltip card + calendar accents */
+html.suitemate-themed .uir-tooltip.uir-field-tooltip-wrapper {
+    border: 1px solid var(--sm-theme-main) !important;
+    box-shadow: var(--sm-shadow-popup) !important;
+}
+html.suitemate-themed td.uir-popup-cal-cell-selected a,
+html.suitemate-themed .uir-popup-cal td.uir-popup-cal-cell:hover a {
+    background-color: var(--sm-theme-main) !important;
+    color: #fff !important;
+}
+html.suitemate-themed .uir-popup-cal-nav-title {
+    color: var(--sm-theme-main) !important;
+}

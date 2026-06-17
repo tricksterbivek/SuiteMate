@@ -1,0 +1,57 @@
+/* SuiteMate forms — field-group/section headers (the colored "Primary Information" bars, fed
+   by the account's secondary color), labels, inputs, and dropdowns. Classic priority. */
+
+/* field-group / section header bars — themed via the secondary color (auto-harvested) */
+html.suitemate-themed td.fgroup_title,
+html.suitemate-themed div.nlsubtabcontent .fgroup_title,
+html.suitemate-themed .uir-field-group--collapsible,
+html.suitemate-themed .uir-field-arrangement--title-bar {
+    background-color: var(--sm-theme-secondary-light) !important;
+    border-radius: var(--sm-radius);
+}
+html.suitemate-themed td.fgroup_title:hover,
+html.suitemate-themed .uir-field-group--collapsible:hover {
+    background-color: var(--sm-theme-secondary-light-light) !important;
+}
+html.suitemate-themed td.fgroup_title > div.fgroup_title,
+html.suitemate-themed .n-f-fieldgroup-heading,
+html.suitemate-themed .formsubtabtext {
+    background-color: transparent !important;
+    color: #000 !important;
+    padding: 0 0 0 4px;
+}
+
+/* labels — keep native casing */
+html.suitemate-themed span.uir-label,
+html.suitemate-themed .uir-label {
+    text-transform: none;
+}
+
+/* text inputs / textareas */
+html.suitemate-themed input[type=text],
+html.suitemate-themed input[type=email],
+html.suitemate-themed input[type=password],
+html.suitemate-themed textarea.input {
+    background-color: var(--sm-field-bg);
+    border: 1px solid var(--sm-field-border);
+    border-radius: 3px;
+    font-family: var(--sm-font);
+}
+html.suitemate-themed input[type=text]:hover:enabled,
+html.suitemate-themed textarea.input:hover:enabled {
+    border-color: var(--sm-field-hover-border);
+}
+
+/* native dropdowns */
+html.suitemate-themed:not(.isRedwood) .uir-input-dropdown-native:not([multiple]) {
+    background-color: var(--sm-field-bg);
+    border: 1px solid var(--sm-field-border);
+    border-radius: 3px;
+    height: 26px;
+}
+
+/* native checkbox / radio accent */
+html.suitemate-themed input[type=checkbox],
+html.suitemate-themed input[type=radio] {
+    accent-color: #408fdb;
+}
