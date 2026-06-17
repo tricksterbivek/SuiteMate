@@ -75,8 +75,14 @@ function themeCss() {
         "html.suitemate-themed :is(.bgon,.tabur){",
         "background-color:var(--suitemate-accent)!important;background-image:none!important;}",
 
-        // record/transaction form tabs (classic only)
+        // record/transaction subtab bar (classic only): the whole container + its right-side
+        // ::after extension + the inner table, so the entire bar takes the accent (not just
+        // the tab cells). Unselected tabs match the bar; the selected tab is the lighter shade.
+        "html.suitemate-themed:not(.isRedwood) .uir-tab-list-tabs,",
+        "html.suitemate-themed:not(.isRedwood) .uir-tab-list-tabs::after,",
+        "html.suitemate-themed:not(.isRedwood) .bgtabbar,",
         "html.suitemate-themed:not(.isRedwood) .formtaboff,",
+        "html.suitemate-themed:not(.isRedwood) .formtabsep,",
         "html.suitemate-themed:not(.isRedwood) .uir-unroll-tabs-button{",
         "background-color:var(--suitemate-accent)!important;background-image:none!important;}",
         "html.suitemate-themed:not(.isRedwood) .formtabon{",
