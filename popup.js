@@ -41,7 +41,7 @@ document.addEventListener('DOMContentLoaded', function () {
 function initTheme() {
     chrome.storage.sync.get('theme', function (data) {
         const theme = Object.assign({}, SUITEMATE_THEME_DEFAULTS, data.theme || {});
-        theme.roles = theme.roles || {};
+        theme.roles = Object.assign({}, theme.roles); // own copy — never mutate the shared defaults
         const save = () => chrome.storage.sync.set({ theme });
 
         const enableEl = document.getElementById('enableTheme');
@@ -84,8 +84,8 @@ function initTheme() {
 
             if (ctx.account) {
                 roleField.style.display = '';
-                roleHint.textContent = '';
-                roleLabel.textContent = 'Account ' + ctx.account + ' (' + ctx.env + ')';
+                roleLabel.textContent = 'Override: account ' + ctx.account + ' (' + ctx.env + ')';
+                roleHint.textContent = 'Optional — overrides the accent above for just this account.';
                 roleColor.value = theme.roles[ctx.key] || theme.accent || SUITEMATE_THEME_DEFAULTS.accent;
                 roleColor.addEventListener('input', function () {
                     theme.roles[ctx.key] = roleColor.value;
