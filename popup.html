@@ -136,11 +136,44 @@
     </div>
     
 
+    <!-- Theme -->
+    <div class="theme-panel">
+        <div class="theme-head">
+            <div class="setting-text">
+                <h3 class="setting-title">Theme NetSuite</h3>
+                <p class="setting-description">Apply an accent color to the NetSuite UI</p>
+            </div>
+            <label class="switch">
+                <input type="checkbox" id="enableTheme">
+                <span class="slider"></span>
+            </label>
+        </div>
+        <div class="theme-controls" id="themeControls">
+            <div class="theme-field">
+                <label for="themeAccent">Accent color</label>
+                <input type="color" id="themeAccent" value="#607799">
+            </div>
+            <div class="theme-field">
+                <label for="themeFont">Font</label>
+                <select id="themeFont">
+                    <option value="Poppins">Poppins</option>
+                    <option value="System">System default</option>
+                </select>
+            </div>
+            <div class="theme-field" id="themeRoleField">
+                <label id="themeRoleLabel" for="themeRoleColor">This account</label>
+                <input type="color" id="themeRoleColor" value="#607799">
+            </div>
+            <p class="theme-hint" id="themeRoleHint"></p>
+        </div>
+    </div>
+
     <!-- Footer -->
     <div class="footer">
         <p>Crafted with <i class="fas fa-heart"></i> by <a href="https://www.linkedin.com/in/bivekshah/" target="_blank">Trickster</a></p>
     </div>
 
+    <script src="theme.js"></script>
     <script src="popup.js"></script>
 </body>
 </html>

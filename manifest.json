@@ -26,6 +26,7 @@
       "js": [
         "jquery.min.js",
         "theme.js",
+        "themeApply.js",
         "content.js",
         "customLogo.js",
         "tableSort.js",
